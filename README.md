@@ -3,7 +3,7 @@
 面向「模型网关与 AI 复核队列」的独立测试件：一个 OpenAI 兼容的 **mock 厂商服务**、一份 **docker compose 拓扑**（网关 + PostgreSQL 16 + Redis + 2 个 mock 厂商）、16 条 **端到端场景**、CI 配置与 **场景 × 结果矩阵**。全部提示词与返回内容均为虚构数据，不含客户名称与真实个人信息。
 
 - 仓库：https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection
-- 基线提交：首次推送后由交付正文回填（本行之外无差异提交见交付说明）
+- 基线提交：`ad94cc63b146`（首次推送提交，42 个文件；其后仅本行补充提交哈希，代码无任何变更）
 
 ## 1. 目录结构
 
