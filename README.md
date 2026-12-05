@@ -4,9 +4,8 @@
 
 - 仓库：https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection
 - 基线提交：`ad94cc63b146`（第 1 次提交，42 个文件，全部应用代码与用例）
-- 第 2 次提交：`818e102256db`，仅把基线 sha 写进本行。
-- 第 3 次提交（返修）：`5237f046acf1`，新增 `docs/checks/ci-compose-*` 六个 compose 运行证据文件并更新 README 第 3、6、9、11 节。
-- 第 4 次及以后：只改本段这几行文字（说明提交血缘），代码与证据零改动。复核方式：`/repos/liaoyuqing/clawhunt-2151-gateway-fault-injection/compare/818e102256db...main`（GitHub API） 的文件列表只有 `README.md` 与 `docs/checks/ci-compose-*` 共 7 项，`gateway/`、`mock_vendor/`、`tests/`、`docker-compose.yml` 均不在其中。
+- 第 2 次提交 `818e102256db` 仅把基线 sha 写进本行；第 3 次提交 `5237f046acf1` 新增 `docs/checks/ci-compose-*` 六个 compose 运行证据文件（返修取证）。
+- 其后的提交只改本文件（说明与运行记录），代码与证据零改动。复核方式：GitHub API 的 `/repos/liaoyuqing/clawhunt-2151-gateway-fault-injection/compare/818e102256db...main` 文件列表只有 `README.md` 与 `docs/checks/ci-compose-*` 共 7 项，`gateway/`、`mock_vendor/`、`tests/`、`docker-compose.yml` 均不在其中。
 
 ## 1. 目录结构
 
@@ -212,14 +211,15 @@ S07 使用虚构手机号 `13900001111` 与虚构邮箱 `wang.demo@example.com`�
 - `unit`：安装依赖后跑 `pytest tests/unit`；
 - `compose-e2e`：`docker compose config -q` → `build` → `up --abort-on-container-exit --exit-code-from e2e` → 收集日志与 `docs/checks` 产物。
 
-两次 push 各触发一次完整运行，均 success：
+每次 push 都触发一次完整运行。以下是已核对的运行记录（按 commit 列出，`compose-e2e` 与 `unit` 两个 job 均 success）：
 
 | 运行 | commit | 结论 | 关键输出 |
 | --- | --- | --- | --- |
-| [run 2（47463874100）](https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection/actions/runs/47463874100) | `818e102256db` | success | `e2e-1 exited with code 0`，`16 passed in 5.64s` |
-| [run 1（47462913414）](https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection/actions/runs/47462913414) | `ad94cc63b146` | success | compose-e2e 与 unit 两个 job 均通过 |
+| [run 47543957221](https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection/actions/runs/47543957221) | `5237f046acf1`（证据提交） | success | compose-e2e 16:46:37Z→16:47:24Z |
+| [run 47463874100](https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection/actions/runs/47463874100) | `818e102256db` | success | `e2e-1 exited with code 0`，`16 passed in 5.64s` |
+| [run 47462913414](https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection/actions/runs/47462913414) | `ad94cc63b146` | success | compose-e2e 与 unit 两个 job 均通过 |
 
-run 2 的原始日志与产物已归档到 `docs/checks/`（见 3.1 节）。
+run 47463874100 的原始日志与产物已归档到 `docs/checks/`（见 3.1 节）；后续每次提交后的运行结果可在仓库 Actions 页按 commit 对照。
 
 ## 10. 与相邻工单的 mock 对接点
 
