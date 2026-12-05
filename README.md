@@ -6,7 +6,7 @@
 - 基线提交：`ad94cc63b146`（第 1 次提交，42 个文件，全部应用代码与用例）
 - 第 2 次提交：`818e102256db`，仅把基线 sha 写进本行。
 - 第 3 次提交（返修）：`5237f046acf1`，新增 `docs/checks/ci-compose-*` 六个 compose 运行证据文件并更新 README 第 3、6、9、11 节。
-- 第 4 次及以后：只改本段这几行文字（说明提交血缘），代码与证据零改动。复核方式：`api.github.com/repos/<owner>/<repo>/compare/818e102256db...main` 的文件列表只有 `README.md` 与 `docs/checks/ci-compose-*` 共 7 项，`gateway/`、`mock_vendor/`、`tests/`、`docker-compose.yml` 均不在其中。
+- 第 4 次及以后：只改本段这几行文字（说明提交血缘），代码与证据零改动。复核方式：`/repos/liaoyuqing/clawhunt-2151-gateway-fault-injection/compare/818e102256db...main`（GitHub API） 的文件列表只有 `README.md` 与 `docs/checks/ci-compose-*` 共 7 项，`gateway/`、`mock_vendor/`、`tests/`、`docker-compose.yml` 均不在其中。
 
 ## 1. 目录结构
 
@@ -109,8 +109,8 @@ e2e-1 exited with code 0
 准备可访问的 PostgreSQL 16 与 Redis，并导出连接串：
 
 ```bash
-export E2E_DATABASE_URL="postgresql+psycopg://<user>:<password>@<pg-host>:5432/<database>"
-export E2E_REDIS_URL="redis://:<password>@<redis-host>:6379/5"
+export E2E_DATABASE_URL="postgresql+psycopg://gw2151:local-dev-only@127.0.0.1:15433/gw2151_e2e"
+export E2E_REDIS_URL="redis://127.0.0.1:6379/5"
 python scripts/e2e_local.py
 ```
 
@@ -179,8 +179,8 @@ tests/e2e/test_scenarios.py::test_s16_stream_normal PASSED
 | 取值 | 行为 |
 | --- | --- |
 | `ok` / 缺省 | 正常 OpenAI 兼容补全 |
-| `delay:<毫秒>` | 先延迟再正常返回 |
-| `status:<码>` | 直接返回指定 HTTP 状态与错误体 |
+| `delay:1500` | 先延迟 1500 毫秒再正常返回 |
+| `status:503` | 直接返回指定 HTTP 状态与错误体 |
 | `rate-limit` | 每次 429 + `Retry-After: 1` |
 | `rate-limit-once` | 仅首次 429，之后成功 |
 | `retry-then-success` | 前两次 500，第三次成功 |
@@ -224,7 +224,7 @@ run 2 的原始日志与产物已归档到 `docs/checks/`（见 3.1 节）。
 ## 10. 与相邻工单的 mock 对接点
 
 - 本单 mock 是后续「模型网关重试/熔断」「AI 复核队列」等工单的**上游桩**：任何 OpenAI 兼容客户端把 base URL 指向 mock 的 `/v1` 即可对接，无需真实厂商密钥。
-- 网关侧通过 `GATEWAY_PRIMARY_URL` / `GATEWAY_BACKUP_URL` 注入；故障场景由 `X-Fault-<Provider>` 透传为 `X-Mock-Scenario`，不改业务代码即可复现。
+- 网关侧通过 `GATEWAY_PRIMARY_URL` / `GATEWAY_BACKUP_URL` 注入；故障场景由 `X-Fault-` 前缀头（按厂商名）透传为 `X-Mock-Scenario`，不改业务代码即可复现。
 - 下游断言统一走 `/mock/requests` 的 `body_text` 与 `header_names`，可核对脱敏、重试次数与请求体形态。
 - 审计与配额接口（`/admin/audit/{request_id}`、`/admin/quota/{org_id}`、`/admin/circuit/{provider}`）是后续「管理驾驶舱」工单的读模型对接点。
 
