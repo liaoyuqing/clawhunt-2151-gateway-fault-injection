@@ -3,7 +3,8 @@
 面向「模型网关与 AI 复核队列」的独立测试件：一个 OpenAI 兼容的 **mock 厂商服务**、一份 **docker compose 拓扑**（网关 + PostgreSQL 16 + Redis + 2 个 mock 厂商）、16 条 **端到端场景**、CI 配置与 **场景 × 结果矩阵**。全部提示词与返回内容均为虚构数据，不含客户名称与真实个人信息。
 
 - 仓库：https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection
-- 基线提交：`ad94cc63b146`（首次推送提交，42 个文件；其后仅本行补充提交哈希，代码无任何变更）
+- 基线提交：`ad94cc63b146`（第 1 次提交，42 个文件，全部应用代码与用例）
+- 后续提交：`818e102256db`（第 2 次，仅把基线 sha 写进本行）；第 3 次提交（返修，即当前 HEAD）：仅新增 `docs/checks/ci-compose-*` 五个 compose 运行证据文件并更新 README 第 3、6、9、11 节，`gateway/`、`mock_vendor/`、`tests/` 一字未改。
 
 ## 1. 目录结构
 
@@ -54,7 +55,52 @@ python -m pip install -r requirements.txt -r requirements-dev.txt
 docker compose up --build --abort-on-container-exit --exit-code-from e2e
 ```
 
-compose 会先等 PostgreSQL、Redis、两台 mock 厂商与网关健康，再启动 `e2e` 容器执行 `pytest tests/e2e`；退出码由 e2e 容器决定，证据写入宿主目录 `docs/checks/`。构建机未安装 Docker，该命令本身未在本机执行；compose 拓扑由 `scripts/validate_compose.py` 做了 22 项静态校验（`docs/checks/compose-static-validation.txt`），CI 中执行真实的 `docker compose config` 与 `up`。
+compose 会先等 PostgreSQL、Redis、两台 mock 厂商与网关健康，再启动 `e2e` 容器执行 `pytest tests/e2e`；退出码由 e2e 容器决定，证据写入宿主目录 `docs/checks/`。
+
+### 3.1 该命令的真实运行记录（CI，已执行）
+
+本构建机没有 Docker 守护进程，因此上面这条命令改由仓库自带的 CI 任务 `compose-e2e` 在真实 Docker 中执行，本次交付附的就是那一次运行的原始输出。
+
+| 项 | 值 |
+| --- | --- |
+| Workflow 运行 | https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection/actions/runs/47463874100 |
+| run id / run number | 47463874100 / 2 |
+| 触发 | push 到 main（head commit `818e102256db`，即第 2 次提交；同一 workflow 在基线提交 `ad94cc63b146` 上的第 1 次运行 run id 47462913414 亦为 success） |
+| Job | `compose-e2e`（`.github/workflows/e2e.yml`），结论 success |
+| 运行器 | GitHub 托管 `ubuntu-latest`：Ubuntu 26.04.1 LTS，镜像 ubuntu-26.04 / 20261129.15.1 |
+| 开始 / 结束（UTC） | 2026-12-05T01:50:19Z / 2026-12-05T01:51:13Z |
+| 执行命令 | `docker compose -f docker-compose.yml config -q` → `build` → `up --abort-on-container-exit --exit-code-from e2e --attach e2e` |
+| 起栈结果 | postgres-1、redis-1、mock-primary-1、mock-backup-1、gateway-1 均 Healthy，随后 e2e-1 Started |
+| e2e 容器退出码 | `0`（日志原文 `e2e-1 exited with code 0`） |
+| 用例结果 | `16 passed in 5.64s`，矩阵 `docs/checks/scenario-matrix.md (16/16 passed)` |
+
+终端输出原文（节选，完整见 `docs/checks/ci-compose-run-raw.log`）：
+
+```text
+Container clawhunt-2151-postgres-1 Started
+Container clawhunt-2151-redis-1 Healthy
+Container clawhunt-2151-mock-primary-1 Healthy
+Container clawhunt-2151-mock-backup-1 Healthy
+Container clawhunt-2151-gateway-1 Healthy
+Container clawhunt-2151-e2e-1 Started
+e2e-1  | platform linux -- Python 3.11.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python
+e2e-1  | collecting ... collected 16 items
+e2e-1  | tests/e2e/test_scenarios.py::test_s07_masking_round_trip PASSED          [ 43%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s16_stream_normal PASSED               [100%]
+e2e-1  | [scenario-matrix] docs/checks/scenario-matrix.md (16/16 passed)
+e2e-1  | ============================== 16 passed in 5.64s ==============================
+ Compose Stopping Aborting on container exit...
+e2e-1 exited with code 0
+```
+
+该次运行落盘的证据（均为 compose 路径产物，未做任何改写）：
+
+- `docs/checks/ci-compose-run-raw.log`：`compose-e2e` 任务完整日志（去掉时间戳前缀与 ANSI 颜色），含 docker compose config、build、up、容器健康流转与 pytest 输出。
+- `docs/checks/ci-compose-scenario-matrix.md`：e2e 容器在容器内生成的矩阵，头部为「运行模式：docker-compose」「16/16 passed」。
+- `docs/checks/ci-compose-junit-e2e.xml`：该次运行的 JUnit 报告，`tests="16" errors="0" failures="0"`。
+- `docs/checks/ci-compose-docker-compose.log`：`docker compose logs --no-color` 的完整容器日志（含 PostgreSQL 初始化、Redis 启动、网关与两台 mock 的健康探测）。
+
+本地因无 Docker，同一拓扑另以 `scripts/validate_compose.py` 做 22 项静态校验（`docs/checks/compose-static-validation.txt`）；第 4 节的不依赖 Docker 的等价路径也可在本机复跑。
 
 ## 4. 无 Docker 主机的等价运行（本机实测路径）
 
@@ -103,7 +149,7 @@ tests/e2e/test_scenarios.py::test_s16_stream_normal PASSED
 
 ## 6. 场景矩阵
 
-完整矩阵（生成时间、耗时、断言摘要）见 `docs/checks/scenario-matrix.md` 与 `scenario-matrix.json`，由 `tests/e2e/conftest.py` 的 pytest 插件在会话结束时生成。
+完整矩阵（生成时间、耗时、断言摘要）由 `tests/e2e/conftest.py` 的 pytest 插件在会话结束时生成。两条运行路径各留一份：本机 `docs/checks/scenario-matrix.md` + `scenario-matrix.json`（运行模式 local-uvicorn），compose 路径 `docs/checks/ci-compose-scenario-matrix.md`（运行模式 docker-compose，即第 3.1 节那次 CI 运行）。
 
 | 场景 | 名称 | 关键断言 |
 | --- | --- | --- |
@@ -164,6 +210,15 @@ S07 使用虚构手机号 `13900001111` 与虚构邮箱 `wang.demo@example.com`�
 - `unit`：安装依赖后跑 `pytest tests/unit`；
 - `compose-e2e`：`docker compose config -q` → `build` → `up --abort-on-container-exit --exit-code-from e2e` → 收集日志与 `docs/checks` 产物。
 
+两次 push 各触发一次完整运行，均 success：
+
+| 运行 | commit | 结论 | 关键输出 |
+| --- | --- | --- | --- |
+| [run 2（47463874100）](https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection/actions/runs/47463874100) | `818e102256db` | success | `e2e-1 exited with code 0`，`16 passed in 5.64s` |
+| [run 1（47462913414）](https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection/actions/runs/47462913414) | `ad94cc63b146` | success | compose-e2e 与 unit 两个 job 均通过 |
+
+run 2 的原始日志与产物已归档到 `docs/checks/`（见 3.1 节）。
+
 ## 10. 与相邻工单的 mock 对接点
 
 - 本单 mock 是后续「模型网关重试/熔断」「AI 复核队列」等工单的**上游桩**：任何 OpenAI 兼容客户端把 base URL 指向 mock 的 `/v1` 即可对接，无需真实厂商密钥。
@@ -173,7 +228,7 @@ S07 使用虚构手机号 `13900001111` 与虚构邮箱 `wang.demo@example.com`�
 
 ## 11. 已知限制
 
-- 构建机无 Docker：`docker compose up` 未在本机实测，仅有静态校验与 CI 配置；本机实测走 `scripts/e2e_local.py`（uvicorn 子进程 + PostgreSQL 16.16 + Redis 7.2.14），16/16 通过。两类运行共用同一套应用代码与断言。
+- 构建机无 Docker 守护进程：`docker compose up` 不在本机执行，改由 CI 的 `compose-e2e` job 在真实 Docker 中执行（run 47463874100，`e2e-1 exited with code 0`、`16 passed in 5.64s`，证据见 3.1 节与 `docs/checks/ci-compose-*`）；本机另以 `scripts/e2e_local.py`（uvicorn 子进程 + PostgreSQL 16.16 + Redis 7.2.14）跑同一套用例 16/16 通过，另加 `scripts/validate_compose.py` 的 22 项静态校验。三条路径共用同一套应用代码与断言。
 - mock 为内存态、单进程，不做持久化与多副本一致性；仅用于测试环境。
 - 脱敏覆盖手机号、邮箱、身份证号三类结构化 PII；姓名、地址等自由文本不在令牌化范围。
 - 熔断、配额、开关状态存于 Redis，键统一带 `gw2151:` 前缀；多租户隔离依赖该前缀。

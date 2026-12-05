@@ -1,0 +1,617 @@
+﻿2026-12-05T01:50:20.1144622Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {479fa5f2-9155-42af-aed2-ee05d573adf1}
+Region: southcentralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261129.15.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Complete job name: compose-e2e
+##[group]Run actions/checkout@v4
+with:
+  repository: liaoyuqing/clawhunt-2151-gateway-fault-injection
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: liaoyuqing/clawhunt-2151-gateway-fault-injection
+##[group]Getting Git version info
+Working directory is '/home/runner/work/clawhunt-2151-gateway-fault-injection/clawhunt-2151-gateway-fault-injection'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/810e9cd2-c4be-4d68-bebb-50f3dfc3afa4' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/clawhunt-2151-gateway-fault-injection/clawhunt-2151-gateway-fault-injection
+Deleting the contents of '/home/runner/work/clawhunt-2151-gateway-fault-injection/clawhunt-2151-gateway-fault-injection'
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/clawhunt-2151-gateway-fault-injection/clawhunt-2151-gateway-fault-injection
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/clawhunt-2151-gateway-fault-injection/clawhunt-2151-gateway-fault-injection/.git/
+[command]/usr/bin/git remote add origin https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +818e102256dbcbeb674e3de1248e4cfb1c37adeb:refs/remotes/origin/main
+From https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection
+ * [new ref]         818e102256dbcbeb674e3de1248e4cfb1c37adeb -> origin/main
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+818e102256dbcbeb674e3de1248e4cfb1c37adeb
+##[group]Run docker compose -f docker-compose.yml config -q
+docker compose -f docker-compose.yml config -q
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[group]Run docker compose -f docker-compose.yml build
+docker compose -f docker-compose.yml build
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+ Image clawhunt-2151:local Building 
+ Image clawhunt-2151:local Building 
+ Image clawhunt-2151:local Building 
+ Image clawhunt-2151:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.36kB done
+#1 DONE 0.0s
+
+#2 [gateway internal] load build definition from Dockerfile
+#2 transferring dockerfile: 443B 0.0s done
+#2 DONE 0.1s
+
+#3 [gateway] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 ...
+
+#4 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [gateway] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.8s
+
+#5 [mock-primary] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#5 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 12.58MB / 15.19MB 0.2s
+#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.2s done
+#5 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.1s done
+#5 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.1s done
+#5 DONE 0.4s
+
+#6 [gateway internal] load metadata for docker.io/library/python:3.11-slim
+#6 ...
+
+#7 [auth] library/python:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#6 [mock-primary internal] load metadata for docker.io/library/python:3.11-slim
+#6 DONE 1.0s
+
+#8 [mock-backup internal] load .dockerignore
+#8 transferring context: 129B done
+#8 DONE 0.0s
+
+#9 [mock-primary internal] load build context
+#9 transferring context: 136.66kB done
+#9 DONE 0.0s
+
+#10 [mock-backup 1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#10 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#10 sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 248B / 248B 0.1s done
+#10 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 1.05MB / 14.47MB 0.2s
+#10 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 1.29MB / 1.29MB 0.3s done
+#10 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+#10 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 14.47MB / 14.47MB 0.3s done
+#10 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 1.29MB / 1.29MB 0.3s done
+#10 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
+#10 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
+#10 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#10 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.5s done
+#10 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.5s done
+#10 extracting sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 0.1s done
+#10 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808
+#10 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 0.3s done
+#10 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 0.3s done
+#10 extracting sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea done
+#10 DONE 1.4s
+
+#11 [e2e 2/5] WORKDIR /app
+#11 DONE 0.9s
+
+#12 [mock-primary 3/5] COPY requirements.txt requirements-dev.txt ./
+#12 DONE 0.0s
+
+#13 [mock-backup 4/5] RUN pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt
+#13 1.236 Collecting fastapi<0.116,>=0.115 (from -r requirements.txt (line 1))
+#13 1.298   Downloading fastapi-0.115.14-py3-none-any.whl.metadata (27 kB)
+#13 1.340 Collecting uvicorn<0.35,>=0.34 (from uvicorn[standard]<0.35,>=0.34->-r requirements.txt (line 2))
+#13 1.353   Downloading uvicorn-0.34.3-py3-none-any.whl.metadata (6.5 kB)
+#13 1.384 Collecting httpx<0.28,>=0.27 (from -r requirements.txt (line 3))
+#13 1.397   Downloading httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
+#13 1.721 Collecting SQLAlchemy<2.1,>=2.0.30 (from -r requirements.txt (line 4))
+#13 1.734   Downloading sqlalchemy-2.0.59-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+#13 1.764 Collecting psycopg<3.3,>=3.2 (from psycopg[binary]<3.3,>=3.2->-r requirements.txt (line 5))
+#13 1.777   Downloading psycopg-3.2.13-py3-none-any.whl.metadata (4.5 kB)
+#13 1.822 Collecting redis<9.0,>=6.0 (from -r requirements.txt (line 6))
+#13 1.835   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+#13 1.945 Collecting pydantic<3.0,>=2.8 (from -r requirements.txt (line 7))
+#13 1.959   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#13 1.976      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 9.2 MB/s eta 0:00:00
+#13 2.006 Collecting pydantic-settings<3.0,>=2.4 (from -r requirements.txt (line 8))
+#13 2.019   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+#13 2.083 Collecting pytest<9.0,>=8.2 (from -r requirements-dev.txt (line 2))
+#13 2.096   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+#13 2.118 Collecting pytest-timeout<3.0,>=2.3 (from -r requirements-dev.txt (line 3))
+#13 2.130   Downloading pytest_timeout-2.4.0-py3-none-any.whl.metadata (20 kB)
+#13 2.173 Collecting PyYAML<7.0,>=6.0 (from -r requirements-dev.txt (line 4))
+#13 2.186   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#13 2.267 Collecting starlette<0.47.0,>=0.40.0 (from fastapi<0.116,>=0.115->-r requirements.txt (line 1))
+#13 2.280   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+#13 2.333 Collecting typing-extensions>=4.8.0 (from fastapi<0.116,>=0.115->-r requirements.txt (line 1))
+#13 2.346   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#13 2.379 Collecting click>=7.0 (from uvicorn<0.35,>=0.34->uvicorn[standard]<0.35,>=0.34->-r requirements.txt (line 2))
+#13 2.391   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#13 2.410 Collecting h11>=0.8 (from uvicorn<0.35,>=0.34->uvicorn[standard]<0.35,>=0.34->-r requirements.txt (line 2))
+#13 2.423   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#13 2.456 Collecting anyio (from httpx<0.28,>=0.27->-r requirements.txt (line 3))
+#13 2.469   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#13 2.496 Collecting certifi (from httpx<0.28,>=0.27->-r requirements.txt (line 3))
+#13 2.508   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#13 2.536 Collecting httpcore==1.* (from httpx<0.28,>=0.27->-r requirements.txt (line 3))
+#13 2.548   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#13 2.573 Collecting idna (from httpx<0.28,>=0.27->-r requirements.txt (line 3))
+#13 2.585   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#13 2.604 Collecting sniffio (from httpx<0.28,>=0.27->-r requirements.txt (line 3))
+#13 2.617   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#13 2.767 Collecting greenlet>=1 (from SQLAlchemy<2.1,>=2.0.30->-r requirements.txt (line 4))
+#13 2.780   Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#13 2.823 Collecting annotated-types>=0.6.0 (from pydantic<3.0,>=2.8->-r requirements.txt (line 7))
+#13 2.836   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#13 3.489 Collecting pydantic-core==2.50.5 (from pydantic<3.0,>=2.8->-r requirements.txt (line 7))
+#13 3.503   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#13 3.525 Collecting typing-inspection>=0.4.4 (from pydantic<3.0,>=2.8->-r requirements.txt (line 7))
+#13 3.538   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#13 3.597 Collecting python-dotenv>=1.2.2 (from pydantic-settings<3.0,>=2.4->-r requirements.txt (line 8))
+#13 3.610   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#13 3.640 Collecting iniconfig>=1 (from pytest<9.0,>=8.2->-r requirements-dev.txt (line 2))
+#13 3.654   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#13 3.656 Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.11/site-packages (from pytest<9.0,>=8.2->-r requirements-dev.txt (line 2)) (26.4)
+#13 3.678 Collecting pluggy<2,>=1.5 (from pytest<9.0,>=8.2->-r requirements-dev.txt (line 2))
+#13 3.691   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#13 3.719 Collecting pygments>=2.7.2 (from pytest<9.0,>=8.2->-r requirements-dev.txt (line 2))
+#13 3.732   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#13 3.961 Collecting psycopg-binary==3.2.13 (from psycopg[binary]<3.3,>=3.2->-r requirements.txt (line 5))
+#13 3.978   Downloading psycopg_binary-3.2.13-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)
+#13 4.030 Collecting httptools>=0.6.3 (from uvicorn[standard]<0.35,>=0.34->-r requirements.txt (line 2))
+#13 4.043   Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#13 4.090 Collecting uvloop>=0.15.1 (from uvicorn[standard]<0.35,>=0.34->-r requirements.txt (line 2))
+#13 4.102   Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+#13 4.173 Collecting watchfiles>=0.13 (from uvicorn[standard]<0.35,>=0.34->-r requirements.txt (line 2))
+#13 4.187   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#13 4.301 Collecting websockets>=10.4 (from uvicorn[standard]<0.35,>=0.34->-r requirements.txt (line 2))
+#13 4.314   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#13 4.416 Downloading fastapi-0.115.14-py3-none-any.whl (95 kB)
+#13 4.418    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.5/95.5 kB 85.0 MB/s eta 0:00:00
+#13 4.433 Downloading uvicorn-0.34.3-py3-none-any.whl (62 kB)
+#13 4.434    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 347.8 MB/s eta 0:00:00
+#13 4.447 Downloading httpx-0.27.2-py3-none-any.whl (76 kB)
+#13 4.449    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 76.4/76.4 kB 60.1 MB/s eta 0:00:00
+#13 4.468 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#13 4.470    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 184.3 MB/s eta 0:00:00
+#13 4.491 Downloading sqlalchemy-2.0.59-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.4 MB)
+#13 4.536    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 78.8 MB/s eta 0:00:00
+#13 4.549 Downloading psycopg-3.2.13-py3-none-any.whl (206 kB)
+#13 4.550    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 206.8/206.8 kB 508.1 MB/s eta 0:00:00
+#13 4.564 Downloading redis-8.2.0-py3-none-any.whl (732 kB)
+#13 4.567    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 732.9/732.9 kB 495.8 MB/s eta 0:00:00
+#13 4.580 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#13 4.582    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 429.4 MB/s eta 0:00:00
+#13 4.595 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#13 4.601    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 502.3 MB/s eta 0:00:00
+#13 4.616 Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#13 4.617    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.1/85.1 kB 458.2 MB/s eta 0:00:00
+#13 4.630 Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+#13 4.632    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.8/365.8 kB 474.2 MB/s eta 0:00:00
+#13 4.645 Downloading pytest_timeout-2.4.0-py3-none-any.whl (14 kB)
+#13 4.658 Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+#13 4.661    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 457.4 MB/s eta 0:00:00
+#13 4.678 Downloading psycopg_binary-3.2.13-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+#13 4.710    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 143.8 MB/s eta 0:00:00
+#13 4.724 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#13 4.736 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#13 4.738    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 425.6 MB/s eta 0:00:00
+#13 4.751 Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (624 kB)
+#13 4.754    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 624.4/624.4 kB 463.6 MB/s eta 0:00:00
+#13 4.766 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#13 4.779 Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+#13 4.782    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.1/499.1 kB 503.3 MB/s eta 0:00:00
+#13 4.795 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#13 4.807 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#13 4.820 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#13 4.824    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 466.3 MB/s eta 0:00:00
+#13 4.837 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#13 4.849 Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+#13 4.851    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.0/72.0 kB 432.8 MB/s eta 0:00:00
+#13 4.863 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#13 4.865    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 410.4 MB/s eta 0:00:00
+#13 4.877 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#13 4.879    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 355.9 MB/s eta 0:00:00
+#13 4.893 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#13 4.894    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 265.1 MB/s eta 0:00:00
+#13 4.906 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#13 4.919 Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+#13 4.938    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 233.8 MB/s eta 0:00:00
+#13 4.950 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#13 4.953    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 516.9 MB/s eta 0:00:00
+#13 4.966 Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#13 4.967    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 495.0 MB/s eta 0:00:00
+#13 4.980 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#13 4.981    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 473.8 MB/s eta 0:00:00
+#13 4.994 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#13 5.237 Installing collected packages: websockets, uvloop, typing-extensions, sniffio, redis, PyYAML, python-dotenv, pygments, psycopg-binary, pluggy, iniconfig, idna, httptools, h11, greenlet, click, certifi, annotated-types, uvicorn, typing-inspection, SQLAlchemy, pytest, pydantic-core, psycopg, httpcore, anyio, watchfiles, starlette, pytest-timeout, pydantic, httpx, pydantic-settings, fastapi
+#13 8.074 Successfully installed PyYAML-6.0.4 SQLAlchemy-2.0.59 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.115.14 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.27.2 idna-3.21 iniconfig-2.3.1 pluggy-1.7.0 psycopg-3.2.13 psycopg-binary-3.2.13 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pygments-2.21.0 pytest-8.4.2 pytest-timeout-2.4.0 python-dotenv-1.2.4 redis-8.2.0 sniffio-1.3.1 starlette-0.46.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.34.3 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4
+#13 8.074 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#13 DONE 9.2s
+
+#14 [gateway 5/5] COPY . .
+#14 DONE 0.0s
+
+#15 [e2e] exporting to image
+#15 exporting layers
+#15 exporting layers 3.1s done
+#15 exporting manifest sha256:dd47eac3165cf0172cc9f90e29d2e230b36e5073ed08deee4ff9ca1551e455e5 done
+#15 exporting config sha256:72d667c547419d64844937ca94f7f3b5d7fc1b07cb7870bd75c7f26d28df2242 done
+#15 exporting attestation manifest sha256:b0fba00b171beea8d975da1816cd4de0a834ba3573278e09b1b71313dfd42a47 0.0s done
+#15 exporting manifest list sha256:7788fde2b17e500f995b1be511bc4fbc1a48ff50943d1516efd7e0c14e673e4c done
+#15 naming to docker.io/library/clawhunt-2151:local done
+#15 unpacking to docker.io/library/clawhunt-2151:local
+#15 unpacking to docker.io/library/clawhunt-2151:local 1.3s done
+#15 DONE 4.5s
+
+#16 [mock-backup] exporting to image
+#16 exporting layers 3.1s done
+#16 exporting manifest sha256:7d47bc16589cc37aa5805122937fcede159f4c8c697fd78646eb6bdeb2433d46 0.0s done
+#16 exporting config sha256:05c5c902e6b495f874dbf1a7df8f52aa200221d6f672834cac96a35b589633ce done
+#16 exporting attestation manifest sha256:4b81ac13fd31db72bbbc8a1b8f4dc9b678e40d4462ea56e6bdbc01d02302d244 0.0s done
+#16 exporting manifest list sha256:047dd805aa84a485415320d330563d24d05bd0dae26b62b9eb25da603c49021b done
+#16 naming to docker.io/library/clawhunt-2151:local done
+#16 unpacking to docker.io/library/clawhunt-2151:local 1.3s done
+#16 DONE 4.5s
+
+#17 [gateway] exporting to image
+#17 exporting layers 3.1s done
+#17 exporting manifest sha256:8b41a50e950e14fc2c9800be715528412b50ffee5090955ba84f449ec155d8e5 done
+#17 exporting config sha256:cc921d0d489a129e460a0a9af812b65d02bda503a1dab99bd26b06bb253c0d7d done
+#17 exporting attestation manifest sha256:cec979760028bb8e570ab4329382eacf7add12e1e4865fd6f460cff2624e4b45 0.0s done
+#17 exporting manifest list sha256:6a19e3f9730f02869bc4179e6c68c73cc2580eb2802b8c9ccf6bf95b1c10e7a9 done
+#17 naming to docker.io/library/clawhunt-2151:local done
+#17 unpacking to docker.io/library/clawhunt-2151:local 1.3s done
+#17 DONE 4.5s
+
+#18 [mock-primary] exporting to image
+#18 exporting layers 3.1s done
+#18 exporting manifest sha256:f570c27678b4c993e53f208e5ea0bd955f512778d7bd22285741acebfa223375 done
+#18 exporting config sha256:88e88cbf3accdd7eb680f591a6574010a39530f19c65a3383df900b3faaade85 done
+#18 exporting attestation manifest sha256:e03b185467a1c847ccda945318c95d7644715eb4f17eab98b6a617d91644fc95 0.0s done
+#18 exporting manifest list sha256:09453f7a8c643375791c65772237a2dd56b45eff6a3c20bf96c65471ed61cf36 done
+#18 naming to docker.io/library/clawhunt-2151:local done
+#18 unpacking to docker.io/library/clawhunt-2151:local 1.4s done
+#18 DONE 4.6s
+
+#19 [gateway] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#20 [e2e] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [mock-backup] resolving provenance for metadata file
+#21 DONE 0.0s
+
+#22 [mock-primary] resolving provenance for metadata file
+#22 DONE 0.0s
+ Image clawhunt-2151:local Built 
+ Image clawhunt-2151:local Built 
+ Image clawhunt-2151:local Built 
+ Image clawhunt-2151:local Built 
+##[group]Run mkdir -p docs/checks
+mkdir -p docs/checks
+docker compose -f docker-compose.yml up \
+  --abort-on-container-exit \
+  --exit-code-from e2e \
+  --attach e2e
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+ Image postgres:16-alpine Pulling 
+ Image redis:7-alpine Pulling 
+ 4a603bc2424c Pulling fs layer 0B
+ 6c0bde7286d0 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ f55179448640 Pulling fs layer 0B
+ 0e50696bc150 Pulling fs layer 0B
+ 710f3da1112f Pulling fs layer 0B
+ ad83137ff0b2 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ 881fc932939e Pulling fs layer 0B
+ 576cb8ef4643 Pulling fs layer 0B
+ 59b353deb50e Pulling fs layer 0B
+ 7a36a4ed4172 Pulling fs layer 0B
+ 8e5860b895ab Pulling fs layer 0B
+ 47714f1b82c2 Pulling fs layer 0B
+ 6cedc56424d1 Pulling fs layer 0B
+ cc382d912eb7 Pulling fs layer 0B
+ 98e9a0326760 Pulling fs layer 0B
+ b9f6a8f632b2 Pulling fs layer 0B
+ 4a603bc2424c Download complete 0B
+ 6c0bde7286d0 Download complete 0B
+ cc382d912eb7 Downloading 116B
+ 59b353deb50e Download complete 0B
+ 0e50696bc150 Download complete 0B
+ f55179448640 Downloading 12.42MB
+ ad83137ff0b2 Download complete 0B
+ 710f3da1112f Downloading 2.097MB
+ 7a36a4ed4172 Download complete 0B
+ 47714f1b82c2 Download complete 0B
+ 8e5860b895ab Download complete 0B
+ b9f6a8f632b2 Downloading 6.104kB
+ 98e9a0326760 Downloading 183B
+ 881fc932939e Download complete 0B
+ 576cb8ef4643 Downloading 5.243MB
+ 6cedc56424d1 Download complete 0B
+ 881fc932939e Extracting 1B
+ 98e9a0326760 Download complete 0B
+ 576cb8ef4643 Downloading 25.17MB
+ 710f3da1112f Download complete 0B
+ f55179448640 Download complete 0B
+ cc382d912eb7 Download complete 0B
+ b9f6a8f632b2 Download complete 0B
+ 710f3da1112f Extracting 1B
+ 881fc932939e Extracting 1B
+ 02682a6b40e8 Download complete 0B
+ dfed3a5d50b9 Download complete 0B
+ dada3b93fb98 Download complete 0B
+ 576cb8ef4643 Downloading 52.43MB
+ 5864e364268f Download complete 0B
+ 59b353deb50e Extracting 1B
+ 881fc932939e Pull complete 0B
+ 710f3da1112f Pull complete 0B
+ 6cedc56424d1 Pull complete 0B
+ 576cb8ef4643 Downloading 88.08MB
+ 59b353deb50e Pull complete 0B
+ 7a36a4ed4172 Pull complete 0B
+ 6c0bde7286d0 Pull complete 0B
+ ad83137ff0b2 Pull complete 0B
+ cc382d912eb7 Pull complete 0B
+ f55179448640 Extracting 1B
+ 576cb8ef4643 Downloading 111.5MB
+ f55179448640 Extracting 1B
+ 576cb8ef4643 Downloading 111.5MB
+ f55179448640 Extracting 1B
+ 576cb8ef4643 Downloading 111.5MB
+ f55179448640 Extracting 1B
+ 576cb8ef4643 Downloading 111.5MB
+ 576cb8ef4643 Downloading 111.5MB
+ 576cb8ef4643 Downloading 111.5MB
+ f55179448640 Pull complete 0B
+ 4f4fb700ef54 Pull complete 0B
+ 4a603bc2424c Pull complete 0B
+ 0e50696bc150 Pull complete 0B
+ Image redis:7-alpine Pulled 
+ 576cb8ef4643 Download complete 0B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 47714f1b82c2 Pull complete 0B
+ 8e5860b895ab Pull complete 0B
+ 98e9a0326760 Pull complete 0B
+ b9f6a8f632b2 Pull complete 0B
+ 576cb8ef4643 Pull complete 0B
+ Image postgres:16-alpine Pulled 
+ Network clawhunt-2151_default Creating 
+ Network clawhunt-2151_default Created 
+ Volume clawhunt-2151_pgdata Creating 
+ Volume clawhunt-2151_pgdata Created 
+ Container clawhunt-2151-redis-1 Creating 
+ Container clawhunt-2151-postgres-1 Creating 
+ Container clawhunt-2151-redis-1 Created 
+ Container clawhunt-2151-postgres-1 Created 
+ Container clawhunt-2151-mock-backup-1 Creating 
+ Container clawhunt-2151-gateway-1 Creating 
+ Container clawhunt-2151-mock-primary-1 Creating 
+ Container clawhunt-2151-mock-primary-1 Created 
+ Container clawhunt-2151-gateway-1 Created 
+ Container clawhunt-2151-mock-backup-1 Created 
+ Container clawhunt-2151-e2e-1 Creating 
+ Container clawhunt-2151-e2e-1 Created 
+Attaching to e2e-1
+ Container clawhunt-2151-redis-1 Starting 
+ Container clawhunt-2151-postgres-1 Starting 
+ Container clawhunt-2151-redis-1 Started 
+ Container clawhunt-2151-postgres-1 Started 
+ Container clawhunt-2151-redis-1 Waiting 
+ Container clawhunt-2151-postgres-1 Waiting 
+ Container clawhunt-2151-postgres-1 Waiting 
+ Container clawhunt-2151-redis-1 Waiting 
+ Container clawhunt-2151-redis-1 Waiting 
+ Container clawhunt-2151-postgres-1 Waiting 
+ Container clawhunt-2151-postgres-1 Healthy 
+ Container clawhunt-2151-redis-1 Healthy 
+ Container clawhunt-2151-postgres-1 Healthy 
+ Container clawhunt-2151-postgres-1 Healthy 
+ Container clawhunt-2151-mock-primary-1 Starting 
+ Container clawhunt-2151-redis-1 Healthy 
+ Container clawhunt-2151-gateway-1 Starting 
+ Container clawhunt-2151-redis-1 Healthy 
+ Container clawhunt-2151-mock-backup-1 Starting 
+ Container clawhunt-2151-mock-primary-1 Started 
+ Container clawhunt-2151-mock-backup-1 Started 
+ Container clawhunt-2151-gateway-1 Started 
+ Container clawhunt-2151-mock-primary-1 Waiting 
+ Container clawhunt-2151-mock-backup-1 Waiting 
+ Container clawhunt-2151-gateway-1 Waiting 
+ Container clawhunt-2151-gateway-1 Healthy 
+ Container clawhunt-2151-mock-primary-1 Healthy 
+ Container clawhunt-2151-mock-backup-1 Healthy 
+ Container clawhunt-2151-e2e-1 Starting 
+ Container clawhunt-2151-e2e-1 Started 
+e2e-1  | ============================= test session starts ==============================
+e2e-1  | platform linux -- Python 3.11.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python
+e2e-1  | rootdir: /app
+e2e-1  | configfile: pytest.ini
+e2e-1  | plugins: anyio-4.16.0, timeout-2.4.0
+e2e-1  | timeout: 180.0s
+e2e-1  | timeout method: signal
+e2e-1  | timeout func_only: False
+e2e-1  | collecting ... collected 16 items
+e2e-1  | 
+e2e-1  | tests/e2e/test_scenarios.py::test_s01_normal_call PASSED                 [  6%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s02_retry_then_success PASSED          [ 12%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s03_circuit_breaker_fallback PASSED    [ 18%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s04_all_providers_failed PASSED        [ 25%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s05_schema_repair PASSED               [ 31%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s06_quota_exceeded PASSED              [ 37%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s07_masking_round_trip PASSED          [ 43%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s08_first_token_timeout PASSED         [ 50%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s09_client_disconnect PASSED           [ 56%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s10_kill_switch PASSED                 [ 62%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s11_content_blocked PASSED             [ 68%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s12_usage_missing PASSED               [ 75%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s13_rate_limit_retry PASSED            [ 81%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s14_invalid_json PASSED                [ 87%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s15_stream_aborted PASSED              [ 93%]
+e2e-1  | tests/e2e/test_scenarios.py::test_s16_stream_normal PASSED               [100%]
+e2e-1  | [scenario-matrix] docs/checks/scenario-matrix.md (16/16 passed)
+e2e-1  | 
+e2e-1  | 
+e2e-1  | -------------- generated xml file: /app/docs/checks/junit-e2e.xml --------------
+e2e-1  | ============================== 16 passed in 5.64s ==============================
+ Compose Stopping Aborting on container exit...
+
+e2e-1 exited with code 0
+ Container clawhunt-2151-e2e-1 Stopping 
+ Container clawhunt-2151-e2e-1 Stopped 
+ Container clawhunt-2151-gateway-1 Stopping 
+ Container clawhunt-2151-mock-primary-1 Stopping 
+ Container clawhunt-2151-mock-backup-1 Stopping 
+ Container clawhunt-2151-mock-backup-1 Stopped 
+ Container clawhunt-2151-mock-primary-1 Stopped 
+ Container clawhunt-2151-gateway-1 Stopped 
+ Container clawhunt-2151-postgres-1 Stopping 
+ Container clawhunt-2151-redis-1 Stopping 
+ Container clawhunt-2151-postgres-1 Stopped 
+ Container clawhunt-2151-redis-1 Stopped 
+##[group]Run docker compose -f docker-compose.yml logs --no-color > docs/checks/docker-compose.log || true
+docker compose -f docker-compose.yml logs --no-color > docs/checks/docker-compose.log || true
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[group]Run actions/upload-artifact@v4
+with:
+  name: checks
+  path: docs/checks
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+##[endgroup]
+(node:3960) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+With the provided path, there will be 10 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Beginning upload of artifact content to blob storage
+(node:3960) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 14156
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact zip is 01f7e876d81bb8fdc4b95d1302b912b3dd6a2fb694cc194d9ad7675d02ff45c3
+Finalizing artifact upload
+Artifact checks.zip successfully finalized. Artifact ID 15908113552
+Artifact checks has been successfully uploaded! Final size is 14156 bytes. Artifact ID is 15908113552
+Artifact download URL: https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection/actions/runs/47463874100/artifacts/15908113552
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/d6aa4ed1-e354-4f42-ac02-1a9dcd3521dc' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/clawhunt-2151-gateway-fault-injection/clawhunt-2151-gateway-fault-injection
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

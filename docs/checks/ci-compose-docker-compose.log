@@ -1,0 +1,429 @@
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+postgres-1  | The default text search configuration will be set to "english".
+postgres-1  | 
+postgres-1  | Data page checksums are disabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+postgres-1  | selecting default max_connections ... 100
+postgres-1  | selecting default shared_buffers ... 128MB
+postgres-1  | selecting default time zone ... UTC
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | sh: locale: not found
+postgres-1  | 2026-12-05 01:50:52.513 UTC [34] WARNING:  no usable system locales were found
+postgres-1  | performing post-bootstrap initialization ... ok
+postgres-1  | initdb: warning: enabling "trust" authentication for local connections
+postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1  | syncing data to disk ... ok
+postgres-1  | 
+postgres-1  | 
+postgres-1  | Success. You can now start the database server using:
+redis-1     | 1:C 05 Dec 2026 01:50:52.158 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+redis-1     | 1:C 05 Dec 2026 01:50:52.158 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1     | 1:C 05 Dec 2026 01:50:52.158 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1     | 1:C 05 Dec 2026 01:50:52.158 * Configuration loaded
+redis-1     | 1:M 05 Dec 2026 01:50:52.158 * monotonic clock: POSIX clock_gettime
+redis-1     | 1:M 05 Dec 2026 01:50:52.159 * Running mode=standalone, port=6379.
+redis-1     | 1:M 05 Dec 2026 01:50:52.159 * Server initialized
+redis-1     | 1:M 05 Dec 2026 01:50:52.159 * Ready to accept connections tcp
+redis-1     | 1:signal-handler (1796435470) Received SIGTERM scheduling shutdown...
+redis-1     | 1:M 05 Dec 2026 01:51:10.454 * User requested shutdown...
+redis-1     | 1:M 05 Dec 2026 01:51:10.454 # Redis is now ready to exit, bye bye...
+postgres-1  | 
+postgres-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1  | 
+postgres-1  | waiting for server to start....2026-12-05 01:50:53.267 UTC [40] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1  | 2026-12-05 01:50:53.267 UTC [40] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-12-05 01:50:53.269 UTC [43] LOG:  database system was shut down at 2026-12-05 01:50:52 UTC
+postgres-1  | 2026-12-05 01:50:53.273 UTC [40] LOG:  database system is ready to accept connections
+postgres-1  |  done
+postgres-1  | server started
+e2e-1       | ============================= test session starts ==============================
+e2e-1       | platform linux -- Python 3.11.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python
+e2e-1       | rootdir: /app
+e2e-1       | configfile: pytest.ini
+e2e-1       | plugins: anyio-4.16.0, timeout-2.4.0
+e2e-1       | timeout: 180.0s
+e2e-1       | timeout method: signal
+e2e-1       | timeout func_only: False
+e2e-1       | collecting ... collected 16 items
+e2e-1       | 
+e2e-1       | tests/e2e/test_scenarios.py::test_s01_normal_call PASSED                 [  6%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s02_retry_then_success PASSED          [ 12%]
+postgres-1  | CREATE DATABASE
+postgres-1  | 
+postgres-1  | 
+postgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1  | 
+postgres-1  | waiting for server to shut down....2026-12-05 01:50:53.413 UTC [40] LOG:  received fast shutdown request
+postgres-1  | 2026-12-05 01:50:53.414 UTC [40] LOG:  aborting any active transactions
+postgres-1  | 2026-12-05 01:50:53.416 UTC [40] LOG:  background worker "logical replication launcher" (PID 46) exited with exit code 1
+postgres-1  | 2026-12-05 01:50:53.417 UTC [41] LOG:  shutting down
+postgres-1  | 2026-12-05 01:50:53.417 UTC [41] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-12-05 01:50:53.499 UTC [41] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.066 s, sync=0.015 s, total=0.082 s; sync files=301, longest=0.014 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+postgres-1  | 2026-12-05 01:50:53.505 UTC [40] LOG:  database system is shut down
+postgres-1  |  done
+postgres-1  | server stopped
+postgres-1  | 
+postgres-1  | PostgreSQL init process complete; ready for start up.
+postgres-1  | 
+postgres-1  | 2026-12-05 01:50:53.532 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1  | 2026-12-05 01:50:53.532 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-12-05 01:50:53.532 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-12-05 01:50:53.547 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-12-05 01:50:53.550 UTC [56] LOG:  database system was shut down at 2026-12-05 01:50:53 UTC
+postgres-1  | 2026-12-05 01:50:53.554 UTC [1] LOG:  database system is ready to accept connections
+postgres-1  | 2026-12-05 01:51:10.433 UTC [1] LOG:  received fast shutdown request
+postgres-1  | 2026-12-05 01:51:10.434 UTC [1] LOG:  aborting any active transactions
+postgres-1  | 2026-12-05 01:51:10.437 UTC [1] LOG:  background worker "logical replication launcher" (PID 59) exited with exit code 1
+postgres-1  | 2026-12-05 01:51:10.438 UTC [54] LOG:  shutting down
+postgres-1  | 2026-12-05 01:51:10.438 UTC [54] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-12-05 01:51:10.441 UTC [54] LOG:  checkpoint complete: wrote 76 buffers (0.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.004 s; sync files=47, longest=0.001 s, average=0.001 s; distance=248 kB, estimate=248 kB; lsn=0/1987D60, redo lsn=0/1987D60
+postgres-1  | 2026-12-05 01:51:10.446 UTC [1] LOG:  database system is shut down
+e2e-1       | tests/e2e/test_scenarios.py::test_s03_circuit_breaker_fallback PASSED    [ 18%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s04_all_providers_failed PASSED        [ 25%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s05_schema_repair PASSED               [ 31%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s06_quota_exceeded PASSED              [ 37%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s07_masking_round_trip PASSED          [ 43%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s08_first_token_timeout PASSED         [ 50%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s09_client_disconnect PASSED           [ 56%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s10_kill_switch PASSED                 [ 62%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s11_content_blocked PASSED             [ 68%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s12_usage_missing PASSED               [ 75%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s13_rate_limit_retry PASSED            [ 81%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s14_invalid_json PASSED                [ 87%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s15_stream_aborted PASSED              [ 93%]
+e2e-1       | tests/e2e/test_scenarios.py::test_s16_stream_normal PASSED               [100%]
+e2e-1       | [scenario-matrix] docs/checks/scenario-matrix.md (16/16 passed)
+e2e-1       | 
+e2e-1       | 
+e2e-1       | -------------- generated xml file: /app/docs/checks/junit-e2e.xml --------------
+e2e-1       | ============================== 16 passed in 5.64s ==============================
+mock-backup-1  | INFO:     Started server process [1]
+mock-backup-1  | INFO:     Waiting for application startup.
+mock-backup-1  | INFO:     Application startup complete.
+mock-backup-1  | INFO:     Uvicorn running on http://0.0.0.0:8082 (Press CTRL+C to quit)
+mock-backup-1  | INFO:     127.0.0.1:41664 - "GET /healthz HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.6:41056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.6:41056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.6:41056 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+mock-backup-1  | INFO:     172.18.0.6:41056 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+mock-backup-1  | INFO:     172.18.0.6:41056 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     127.0.0.1:41672 - "GET /healthz HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.6:41056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     127.0.0.1:34976 - "GET /healthz HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.6:53468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.6:53468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.6:53468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     172.18.0.7:33842 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-backup-1  | INFO:     Shutting down
+mock-backup-1  | INFO:     Waiting for application shutdown.
+mock-backup-1  | INFO:     Application shutdown complete.
+mock-backup-1  | INFO:     Finished server process [1]
+mock-primary-1  | INFO:     Started server process [1]
+mock-primary-1  | INFO:     Waiting for application startup.
+mock-primary-1  | INFO:     Application startup complete.
+mock-primary-1  | INFO:     Uvicorn running on http://0.0.0.0:8081 (Press CTRL+C to quit)
+mock-primary-1  | INFO:     127.0.0.1:32972 - "GET /healthz HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "GET /mock/requests HTTP/1.1" 200 OK
+gateway-1       | INFO:     Started server process [1]
+gateway-1       | INFO:     Waiting for application startup.
+gateway-1       | 2026-12-05 01:50:58,990 INFO gateway.db database schema ready
+gateway-1       | 2026-12-05 01:50:58,998 INFO gateway model gateway ready (providers=['primary', 'backup'])
+gateway-1       | INFO:     Application startup complete.
+gateway-1       | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+gateway-1       | INFO:     127.0.0.1:39420 - "GET /readyz HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:04,257 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "GET /admin/audit/req_0c741cd01c3243e3 HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:04,280 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 500 Internal Server Error"
+gateway-1       | 2026-12-05 01:51:04,332 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 500 Internal Server Error"
+gateway-1       | 2026-12-05 01:51:04,435 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "GET /admin/audit/req_88f03a6fd2f6400d HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:04,452 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+gateway-1       | 2026-12-05 01:51:04,504 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+gateway-1       | 2026-12-05 01:51:04,606 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+gateway-1       | 2026-12-05 01:51:04,609 INFO httpx HTTP Request: POST http://mock-backup:8082/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "GET /admin/circuit/primary HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:04,619 INFO httpx HTTP Request: POST http://mock-backup:8082/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "GET /admin/audit/req_62f8a6e18a6a47a9 HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:04,633 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+gateway-1       | 2026-12-05 01:51:04,685 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+gateway-1       | 2026-12-05 01:51:04,786 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+gateway-1       | 2026-12-05 01:51:04,788 INFO httpx HTTP Request: POST http://mock-backup:8082/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+gateway-1       | 2026-12-05 01:51:04,840 INFO httpx HTTP Request: POST http://mock-backup:8082/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+gateway-1       | 2026-12-05 01:51:04,943 INFO httpx HTTP Request: POST http://mock-backup:8082/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 502 Bad Gateway
+gateway-1       | INFO:     172.18.0.7:35052 - "GET /admin/audit/req_841588db86c145d7 HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /admin/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+mock-primary-1  | INFO:     172.18.0.7:43296 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:34324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     127.0.0.1:32982 - "GET /healthz HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:42118 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:42122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:42122 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+mock-primary-1  | INFO:     172.18.0.7:43296 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:04,959 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "GET /admin/audit/req_f6e06bb46fe64a14 HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "PUT /admin/quota/org-quota HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:04,977 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:04,984 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 429 Too Many Requests
+gateway-1       | INFO:     172.18.0.7:35052 - "GET /admin/audit/req_5ba3a86df8784282 HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:05,002 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "GET /admin/audit/req_9af28780173c40e4 HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:05,024 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     127.0.0.1:39422 - "GET /readyz HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:06,535 INFO httpx HTTP Request: POST http://mock-backup:8082/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 504 Gateway Timeout
+gateway-1       | INFO:     172.18.0.7:35052 - "GET /admin/audit/req_a073918fe63e460c HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:08,053 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:35052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "GET /admin/audit/req_2902513dc26843b8 HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "GET /healthz HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /admin/kill-switch HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+gateway-1       | INFO:     172.18.0.7:54678 - "GET /admin/kill-switch HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /admin/kill-switch HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:08,324 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "GET /admin/audit/req_fd73d8a8e45a4cb4 HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:08,336 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 400 Bad Request"
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /v1/chat/completions HTTP/1.1" 403 Forbidden
+gateway-1       | INFO:     172.18.0.7:54678 - "GET /admin/audit/req_8a85ed322c8d43c1 HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:08,350 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "GET /admin/audit/req_75181b14775541d3 HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:08,362 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+gateway-1       | 2026-12-05 01:51:09,364 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:09,392 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | 2026-12-05 01:51:09,446 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | 2026-12-05 01:51:09,548 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | 2026-12-05 01:51:09,551 INFO httpx HTTP Request: POST http://mock-backup:8082/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | 2026-12-05 01:51:09,604 INFO httpx HTTP Request: POST http://mock-backup:8082/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     127.0.0.1:59458 - "GET /readyz HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:09,707 INFO httpx HTTP Request: POST http://mock-backup:8082/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /v1/chat/completions HTTP/1.1" 502 Bad Gateway
+gateway-1       | INFO:     172.18.0.7:54678 - "GET /admin/audit/req_6d1d6747d1504138 HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:42122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:42122 - "POST /v1/chat/completions HTTP/1.1" 429 Too Many Requests
+mock-primary-1  | INFO:     172.18.0.6:42122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "GET /mock/requests HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:42122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     127.0.0.1:46234 - "GET /healthz HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:42122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:42122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:42122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | ERROR:    Exception in ASGI application
+mock-primary-1  |   + Exception Group Traceback (most recent call last):
+mock-primary-1  |   |   File "/usr/local/lib/python3.11/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+mock-primary-1  |   |     yield
+mock-primary-1  |   |   File "/usr/local/lib/python3.11/site-packages/starlette/responses.py", line 263, in __call__
+mock-primary-1  |   |     async with anyio.create_task_group() as task_group:
+mock-primary-1  |   |   File "/usr/local/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+mock-primary-1  |   |     raise BaseExceptionGroup(
+mock-primary-1  |   | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+mock-primary-1  |   +-+---------------- 1 ----------------
+mock-primary-1  |     | Traceback (most recent call last):
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+mock-primary-1  |     |     result = await app(  # type: ignore[func-returns-value]
+mock-primary-1  |     |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /admin/reset HTTP/1.1" 200 OK
+gateway-1       | 2026-12-05 01:51:09,723 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "GET /admin/audit/req_672a2df2f12146ba HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /admin/reset HTTP/1.1" 200 OK
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+mock-primary-1  |     |     return await self.app(scope, receive, send)
+mock-primary-1  |     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+mock-primary-1  |     |     await super().__call__(scope, receive, send)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 112, in __call__
+mock-primary-1  |     |     await self.middleware_stack(scope, receive, send)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 187, in __call__
+mock-primary-1  |     |     raise exc
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 165, in __call__
+mock-primary-1  |     |     await self.app(scope, receive, _send)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+mock-primary-1  |     |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+mock-primary-1  |     |     raise exc
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+mock-primary-1  |     |     await app(scope, receive, sender)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 714, in __call__
+mock-primary-1  |     |     await self.middleware_stack(scope, receive, send)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 734, in app
+mock-primary-1  |     |     await route.handle(scope, receive, send)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 288, in handle
+mock-primary-1  |     |     await self.app(scope, receive, send)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 76, in app
+mock-primary-1  |     |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+mock-primary-1  |     |     raise exc
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+mock-primary-1  |     |     await app(scope, receive, sender)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 74, in app
+mock-primary-1  |     |     await response(scope, receive, send)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/responses.py", line 262, in __call__
+mock-primary-1  |     |     with collapse_excgroups():
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+mock-primary-1  |     |     self.gen.throw(typ, value, traceback)
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+mock-primary-1  |     |     raise exc
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+mock-primary-1  |     |     retval = await self._coro
+mock-primary-1  |     |              ^^^^^^^^^^^^^^^^
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/responses.py", line 266, in wrap
+mock-primary-1  |     |     await func()
+mock-primary-1  |     |   File "/usr/local/lib/python3.11/site-packages/starlette/responses.py", line 246, in stream_response
+mock-primary-1  |     |     async for chunk in self.body_iterator:
+mock-primary-1  |     |   File "/app/mock_vendor/main.py", line 97, in _stream_chunks
+mock-primary-1  |     |     raise RuntimeError("mock upstream aborted the stream")
+mock-primary-1  |     | RuntimeError: mock upstream aborted the stream
+mock-primary-1  |     +------------------------------------
+mock-primary-1  | 
+mock-primary-1  | During handling of the above exception, another exception occurred:
+mock-primary-1  | 
+mock-primary-1  | Traceback (most recent call last):
+gateway-1       | 2026-12-05 01:51:09,783 INFO httpx HTTP Request: POST http://mock-primary:8081/v1/chat/completions "HTTP/1.1 200 OK"
+gateway-1       | INFO:     172.18.0.7:54678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+gateway-1       | INFO:     172.18.0.7:54678 - "GET /admin/audit/req_940fb768a5364636 HTTP/1.1" 200 OK
+gateway-1       | INFO:     Shutting down
+gateway-1       | INFO:     Waiting for application shutdown.
+gateway-1       | INFO:     Application shutdown complete.
+gateway-1       | INFO:     Finished server process [1]
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+mock-primary-1  |     result = await app(  # type: ignore[func-returns-value]
+mock-primary-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+mock-primary-1  |     return await self.app(scope, receive, send)
+mock-primary-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+mock-primary-1  |     await super().__call__(scope, receive, send)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 112, in __call__
+mock-primary-1  |     await self.middleware_stack(scope, receive, send)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 187, in __call__
+mock-primary-1  |     raise exc
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 165, in __call__
+mock-primary-1  |     await self.app(scope, receive, _send)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+mock-primary-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+mock-primary-1  |     raise exc
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+mock-primary-1  |     await app(scope, receive, sender)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 714, in __call__
+mock-primary-1  |     await self.middleware_stack(scope, receive, send)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 734, in app
+mock-primary-1  |     await route.handle(scope, receive, send)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 288, in handle
+mock-primary-1  |     await self.app(scope, receive, send)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 76, in app
+mock-primary-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+mock-primary-1  |     raise exc
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+mock-primary-1  |     await app(scope, receive, sender)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 74, in app
+mock-primary-1  |     await response(scope, receive, send)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/responses.py", line 262, in __call__
+mock-primary-1  |     with collapse_excgroups():
+mock-primary-1  |   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+mock-primary-1  |     self.gen.throw(typ, value, traceback)
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+mock-primary-1  |     raise exc
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+mock-primary-1  |     retval = await self._coro
+mock-primary-1  |              ^^^^^^^^^^^^^^^^
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/responses.py", line 266, in wrap
+mock-primary-1  |     await func()
+mock-primary-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/responses.py", line 246, in stream_response
+mock-primary-1  |     async for chunk in self.body_iterator:
+mock-primary-1  |   File "/app/mock_vendor/main.py", line 97, in _stream_chunks
+mock-primary-1  |     raise RuntimeError("mock upstream aborted the stream")
+mock-primary-1  | RuntimeError: mock upstream aborted the stream
+mock-primary-1  | INFO:     172.18.0.7:43296 - "POST /mock/reset HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     172.18.0.6:42124 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+mock-primary-1  | INFO:     Shutting down
+mock-primary-1  | INFO:     Waiting for application shutdown.
+mock-primary-1  | INFO:     Application shutdown complete.
+mock-primary-1  | INFO:     Finished server process [1]
