@@ -4,7 +4,9 @@
 
 - 仓库：https://github.com/liaoyuqing/clawhunt-2151-gateway-fault-injection
 - 基线提交：`ad94cc63b146`（第 1 次提交，42 个文件，全部应用代码与用例）
-- 后续提交：`818e102256db`（第 2 次，仅把基线 sha 写进本行）；第 3 次提交（返修，即当前 HEAD）：仅新增 `docs/checks/ci-compose-*` 五个 compose 运行证据文件并更新 README 第 3、6、9、11 节，`gateway/`、`mock_vendor/`、`tests/` 一字未改。
+- 后续提交：`818e102256db`（第 2 次，仅把基线 sha 写进本行）。
+- 返修提交：`5237f046acf1`（第 3 次）：仅新增 `docs/checks/ci-compose-*` 六个 compose 运行证据文件并更新 README 第 3、6、9、11 节，`gateway/`、`mock_vendor/`、`tests/` 一字未改。
+- 第 4 次提交只把上面这一行写进本文件，代码与证据零改动。
 
 ## 1. 目录结构
 
