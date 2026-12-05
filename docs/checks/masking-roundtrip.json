@@ -1,0 +1,15 @@
+{
+  "scenario": "S07",
+  "prompt_contains_phone": true,
+  "prompt_contains_email": true,
+  "mock_received_contains_phone": false,
+  "mock_received_contains_email": false,
+  "mock_received_tokens": [
+    "[[PII:EMAIL:074e6bbd]]",
+    "[[PII:PHONE:765e8d9d]]"
+  ],
+  "mock_received_body_excerpt": "{\"model\": \"mock-primary-model\", \"messages\": [{\"role\": \"user\", \"content\": \"\\u865a\\u6784\\u5ba2\\u6237\\u738b\\u5148\\u751f\\uff0c\\u7535\\u8bdd [[PII:PHONE:765e8d9d]]\\uff0c\\u90ae\\u7bb1 [[PII:EMAIL:074e6bbd]]\\uff0c\\u8bf7\\u5199\\u4e00\\u6bb5\\u56de\\u8bbf\\u6458\\u8981\\u3002\"}], \"stream\": false}",
+  "client_response_contains_phone": true,
+  "client_response_contains_email": true,
+  "gateway_masked_entities": "2"
+}

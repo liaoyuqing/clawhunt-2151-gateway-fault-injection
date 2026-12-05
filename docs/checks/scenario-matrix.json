@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-12-05T01:31:59Z",
+  "mode": "local-uvicorn",
+  "total": 16,
+  "passed": 16,
+  "required_total": 16,
+  "required_passed": 16,
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "正常调用",
+      "ac": "AC2",
+      "required": true,
+      "checks": "HTTP 200；provider=primary；attempts=1；usage 完整；mock 仅收到 1 次请求",
+      "result": "PASS",
+      "duration_seconds": 0.928,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s01_normal_call",
+      "failure": ""
+    },
+    {
+      "id": "S02",
+      "title": "重试后成功",
+      "ac": "AC2",
+      "required": true,
+      "checks": "上游前两次 500、第三次成功；客户端 200；attempts=3；mock 收到 3 次",
+      "result": "PASS",
+      "duration_seconds": 1.095,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s02_retry_then_success",
+      "failure": ""
+    },
+    {
+      "id": "S03",
+      "title": "熔断后走备用",
+      "ac": "AC2",
+      "required": true,
+      "checks": "主厂商连续失败触发熔断；成功切换到 backup；下一次请求跳过主厂商",
+      "result": "PASS",
+      "duration_seconds": 1.829,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s03_circuit_breaker_fallback",
+      "failure": ""
+    },
+    {
+      "id": "S04",
+      "title": "全部厂商失败返回 502",
+      "ac": "AC2",
+      "required": true,
+      "checks": "两家厂商均 503；网关 502；error.code=all_providers_failed；两家各尝试 3 次",
+      "result": "PASS",
+      "duration_seconds": 1.529,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s04_all_providers_failed",
+      "failure": ""
+    },
+    {
+      "id": "S05",
+      "title": "Schema 不合格修复成功",
+      "ac": "AC2",
+      "required": true,
+      "checks": "上游返回带围栏/尾逗号/字符串数字；网关修复为合法 JSON；risk_level 为整数",
+      "result": "PASS",
+      "duration_seconds": 0.765,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s05_schema_repair",
+      "failure": ""
+    },
+    {
+      "id": "S06",
+      "title": "配额超限返回 429",
+      "ac": "AC2",
+      "required": true,
+      "checks": "组织配额 2 次/分钟；第 3 次 429；带 Retry-After；未触达上游",
+      "result": "PASS",
+      "duration_seconds": 2.054,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s06_quota_exceeded",
+      "failure": ""
+    },
+    {
+      "id": "S07",
+      "title": "脱敏往返",
+      "ac": "AC3",
+      "required": true,
+      "checks": "上游收到的请求体不含手机号/邮箱原值（断言）；客户端响应已还原原值",
+      "result": "PASS",
+      "duration_seconds": 0.826,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s07_masking_round_trip",
+      "failure": ""
+    },
+    {
+      "id": "S08",
+      "title": "流式首字超时",
+      "ac": "AC2",
+      "required": true,
+      "checks": "两家厂商均延迟 3s 才出首字；网关 504；error.code=first_token_timeout",
+      "result": "PASS",
+      "duration_seconds": 3.946,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s08_first_token_timeout",
+      "failure": ""
+    },
+    {
+      "id": "S09",
+      "title": "客户端断开",
+      "ac": "AC2",
+      "required": true,
+      "checks": "客户端读到 2 个数据块后断开；审计状态置 client_disconnected；网关仍健康",
+      "result": "PASS",
+      "duration_seconds": 1.089,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s09_client_disconnect",
+      "failure": ""
+    },
+    {
+      "id": "S10",
+      "title": "全局开关停用",
+      "ac": "AC2",
+      "required": true,
+      "checks": "开关开启后请求 503 gateway_disabled；上游零调用；关闭后恢复 200",
+      "result": "PASS",
+      "duration_seconds": 1.205,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s10_kill_switch",
+      "failure": ""
+    },
+    {
+      "id": "S11",
+      "title": "内容安全拦截",
+      "ac": "AC2",
+      "required": true,
+      "checks": "上游 400 content_policy_violation；网关 403 content_blocked；不重试、不切备用",
+      "result": "PASS",
+      "duration_seconds": 0.711,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s11_content_blocked",
+      "failure": ""
+    },
+    {
+      "id": "S12",
+      "title": "usage 缺失自动估算",
+      "ac": "AC2",
+      "required": true,
+      "checks": "上游响应无 usage；网关补齐估算值；响应头与审计标记 estimated",
+      "result": "PASS",
+      "duration_seconds": 0.741,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s12_usage_missing",
+      "failure": ""
+    },
+    {
+      "id": "S13",
+      "title": "429 + Retry-After 重试成功",
+      "ac": "AC2",
+      "required": true,
+      "checks": "上游首次 429 带 Retry-After: 1；网关等待后重试成功；attempts=2",
+      "result": "PASS",
+      "duration_seconds": 1.7,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s13_rate_limit_retry",
+      "failure": ""
+    },
+    {
+      "id": "S14",
+      "title": "非法 JSON 响应",
+      "ac": "AC2",
+      "required": true,
+      "checks": "两家厂商均返回非法 JSON；网关重试后 502；provider_errors 标记 invalid_json",
+      "result": "PASS",
+      "duration_seconds": 1.634,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s14_invalid_json",
+      "failure": ""
+    },
+    {
+      "id": "S15",
+      "title": "流式中途断开",
+      "ac": "AC2",
+      "required": true,
+      "checks": "上游发送 2 个数据块后断流；客户端收到 stream_interrupted 错误事件；审计可查",
+      "result": "PASS",
+      "duration_seconds": 0.911,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s15_stream_aborted",
+      "failure": ""
+    },
+    {
+      "id": "S16",
+      "title": "流式正常返回",
+      "ac": "AC2",
+      "required": true,
+      "checks": "SSE 连续输出并以 [DONE] 收尾；审计状态 ok；provider=primary",
+      "result": "PASS",
+      "duration_seconds": 0.912,
+      "nodeid": "tests/e2e/test_scenarios.py::test_s16_stream_normal",
+      "failure": ""
+    }
+  ]
+}

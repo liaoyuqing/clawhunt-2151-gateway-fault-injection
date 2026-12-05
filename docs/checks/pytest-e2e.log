@@ -1,0 +1,34 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+hypothesis profile 'default'
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.27', 'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'timeout': '2.3.1', 'xdist': '3.6.1', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: E:\AI接单\Clawhunt\delivery\work\2151\repo
+configfile: pytest.ini
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.3.1, xdist-3.6.1, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+timeout: 180.0s
+timeout method: thread
+timeout func_only: False
+collecting ... collected 16 items
+
+tests/e2e/test_scenarios.py::test_s01_normal_call PASSED                 [  6%]
+tests/e2e/test_scenarios.py::test_s02_retry_then_success PASSED          [ 12%]
+tests/e2e/test_scenarios.py::test_s03_circuit_breaker_fallback PASSED    [ 18%]
+tests/e2e/test_scenarios.py::test_s04_all_providers_failed PASSED        [ 25%]
+tests/e2e/test_scenarios.py::test_s05_schema_repair PASSED               [ 31%]
+tests/e2e/test_scenarios.py::test_s06_quota_exceeded PASSED              [ 37%]
+tests/e2e/test_scenarios.py::test_s07_masking_round_trip PASSED          [ 43%]
+tests/e2e/test_scenarios.py::test_s08_first_token_timeout PASSED         [ 50%]
+tests/e2e/test_scenarios.py::test_s09_client_disconnect PASSED           [ 56%]
+tests/e2e/test_scenarios.py::test_s10_kill_switch PASSED                 [ 62%]
+tests/e2e/test_scenarios.py::test_s11_content_blocked PASSED             [ 68%]
+tests/e2e/test_scenarios.py::test_s12_usage_missing PASSED               [ 75%]
+tests/e2e/test_scenarios.py::test_s13_rate_limit_retry PASSED            [ 81%]
+tests/e2e/test_scenarios.py::test_s14_invalid_json PASSED                [ 87%]
+tests/e2e/test_scenarios.py::test_s15_stream_aborted PASSED              [ 93%]
+tests/e2e/test_scenarios.py::test_s16_stream_normal PASSED               [100%]
+[scenario-matrix] docs\checks\scenario-matrix.md (16/16 passed)
+
+
+- generated xml file: E:\AI接单\Clawhunt\delivery\work\2151\repo\docs\checks\junit-e2e.xml -
+============================= 16 passed in 26.98s =============================

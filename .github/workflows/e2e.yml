@@ -1,0 +1,50 @@
+name: e2e
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run unit tests
+        run: python -m pytest tests/unit -q --timeout=60
+
+  compose-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose file
+        run: docker compose -f docker-compose.yml config -q
+      - name: Build images
+        run: docker compose -f docker-compose.yml build
+      - name: Run end-to-end scenarios
+        run: |
+          mkdir -p docs/checks
+          docker compose -f docker-compose.yml up \
+            --abort-on-container-exit \
+            --exit-code-from e2e \
+            --attach e2e
+      - name: Collect compose logs
+        if: always()
+        run: docker compose -f docker-compose.yml logs --no-color > docs/checks/docker-compose.log || true
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks
+          path: docs/checks
+          if-no-files-found: warn

@@ -1,0 +1,13 @@
+platform: Windows-10-10.0.26300-SP0
+python: 3.11.9
+fastapi: 0.115.6
+uvicorn: 0.34.0
+httpx: 0.27.2
+sqlalchemy: 2.0.36
+psycopg: 3.2.3
+redis_py: 8.1.0
+pytest: 8.4.2
+postgresql: 16.16
+redis: 7.2.14
+mode: local-uvicorn
+database: existing

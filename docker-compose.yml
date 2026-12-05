@@ -1,0 +1,129 @@
+name: clawhunt-2151
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: clawhunt-2151:local
+  restart: "no"
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+x-app-env: &app-env
+  GATEWAY_DATABASE_URL: postgresql+psycopg://gateway:gateway_e2e_pw@postgres:5432/gateway
+  GATEWAY_REDIS_URL: redis://:gateway_e2e_redis@redis:6379/0
+  GATEWAY_REDIS_KEY_PREFIX: "gw2151:"
+  GATEWAY_TEST_MODE: "true"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: gateway
+      POSTGRES_PASSWORD: gateway_e2e_pw
+      POSTGRES_DB: gateway
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gateway -d gateway"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 5s
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--requirepass", "gateway_e2e_redis", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a gateway_e2e_redis ping | grep -q PONG"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 3s
+
+  mock-primary:
+    <<: *app
+    command: ["uvicorn", "mock_vendor.main:app", "--host", "0.0.0.0", "--port", "8081"]
+    environment:
+      MOCK_VENDOR_NAME: primary
+    healthcheck:
+      test: ["CMD", "python", "scripts/healthcheck.py", "http://127.0.0.1:8081/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 5s
+
+  mock-backup:
+    <<: *app
+    command: ["uvicorn", "mock_vendor.main:app", "--host", "0.0.0.0", "--port", "8082"]
+    environment:
+      MOCK_VENDOR_NAME: backup
+    healthcheck:
+      test: ["CMD", "python", "scripts/healthcheck.py", "http://127.0.0.1:8082/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 5s
+
+  gateway:
+    <<: *app
+    command:
+      - uvicorn
+      - gateway.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --log-level
+      - info
+    environment:
+      <<: *app-env
+      GATEWAY_PRIMARY_NAME: primary
+      GATEWAY_PRIMARY_URL: http://mock-primary:8081/v1
+      GATEWAY_PRIMARY_MODEL: mock-primary-model
+      GATEWAY_BACKUP_NAME: backup
+      GATEWAY_BACKUP_URL: http://mock-backup:8082/v1
+      GATEWAY_BACKUP_MODEL: mock-backup-model
+      GATEWAY_UPSTREAM_API_KEY: mock-upstream-key
+    ports:
+      - "18080:8000"
+    healthcheck:
+      test: ["CMD", "python", "scripts/healthcheck.py", "http://127.0.0.1:8000/readyz"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 10s
+
+  e2e:
+    <<: *app
+    depends_on:
+      gateway:
+        condition: service_healthy
+      mock-primary:
+        condition: service_healthy
+      mock-backup:
+        condition: service_healthy
+    environment:
+      E2E_GATEWAY_URL: http://gateway:8000
+      E2E_MOCK_PRIMARY_URL: http://mock-primary:8081
+      E2E_MOCK_BACKUP_URL: http://mock-backup:8082
+      E2E_ARTIFACT_DIR: docs/checks
+      E2E_MODE: docker-compose
+    command:
+      - python
+      - -m
+      - pytest
+      - tests/e2e
+      - -v
+      - --timeout=180
+      - -p
+      - no:cacheprovider
+      - --junitxml=docs/checks/junit-e2e.xml
+    volumes:
+      - ./docs/checks:/app/docs/checks
+
+volumes:
+  pgdata:

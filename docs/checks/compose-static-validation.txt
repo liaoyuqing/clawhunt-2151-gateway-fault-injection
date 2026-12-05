@@ -1,0 +1,32 @@
+# compose 静态校验（无 Docker 环境）
+
+file: docker-compose.yml
+services: e2e, gateway, mock-backup, mock-primary, postgres, redis
+
+| 检查项 | 结果 | 明细 |
+| --- | --- | --- |
+| compose file parses as YAML mapping | PASS | services mapping |
+| required services present | PASS | e2e, gateway, mock-backup, mock-primary, postgres, redis |
+| postgres image is 16-alpine | PASS | postgres:16-alpine |
+| postgres has healthcheck | PASS | pg_isready |
+| redis image is 7-alpine | PASS | redis:7-alpine |
+| redis requires a password | PASS | redis-server --requirepass gateway_e2e_redis --save  --appendonly no |
+| mock-primary serves mock_vendor.main:app | PASS | uvicorn mock_vendor.main:app --host 0.0.0.0 --port 8081 |
+| mock-primary has healthcheck | PASS | healthcheck |
+| mock-backup serves mock_vendor.main:app | PASS | uvicorn mock_vendor.main:app --host 0.0.0.0 --port 8082 |
+| mock-backup has healthcheck | PASS | healthcheck |
+| gateway points at both mock vendors | PASS | http://mock-primary:8081/v1 / http://mock-backup:8082/v1 |
+| gateway uses PostgreSQL and Redis service DNS | PASS | service DNS names |
+| gateway has healthcheck | PASS | readyz |
+| gateway is published on host port 18080 | PASS | ['18080:8000'] |
+| e2e waits for healthy gateway and mocks | PASS | gateway, mock-backup, mock-primary |
+| e2e runs tests/e2e with junit output | PASS | python -m pytest tests/e2e -v --timeout=180 -p no:cacheprovider --junitxml=docs/checks/junit-e2e.xml |
+| e2e writes evidence into docs/checks | PASS | ['./docs/checks:/app/docs/checks'] |
+| Dockerfile exists | PASS | Dockerfile |
+| scripts/healthcheck.py exists | PASS | scripts/healthcheck.py |
+| .github/workflows/e2e.yml exists | PASS | .github/workflows/e2e.yml |
+| no stale top-level version key | PASS | compose spec |
+| no TODO markers | PASS | scan |
+
+总计 22 项，失败 0 项。
+结论：compose 拓扑与端到端套件依赖一致，可在 Docker 主机上执行 docker compose config 复核。
